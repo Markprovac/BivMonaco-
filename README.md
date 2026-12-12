@@ -1,12 +1,4 @@
-# Monaco BIV V3
-Déposer tous les fichiers à la racine du dépôt GitHub Pages (HTTPS). Remplace la V2.
-
-- Carte réelle Leaflet 1.9.4 / OpenStreetMap (Internet nécessaire).
-- 42 repères et coordonnées approximatives repris sans modification de la V1, issus de la photo. Couleurs sans interprétation.
-- GPS direct WGS84, distances à vol d’oiseau, visites locales conservées.
-- Plan original disponible hors ligne après mise en cache initiale. Ne pas redistribuer la photo sans autorisation.
-- Aucun téléchargement massif ou stockage hors ligne des tuiles OSM. Respecter https://operations.osmfoundation.org/policies/tiles/ .
-- Si Leaflet ou les tuiles ne chargent pas, utiliser le lien vers le plan original.
-- Vérifier les coordonnées sur le terrain avant usage opérationnel.
-
-- GPS : démarrage automatique si autorisation déjà accordée, sinon bouton Ma position. Point bleu HTML au premier plan. Si erreur, vérifier les permissions et réessayer.
+# Monaco BIV V4
+Déposer le contenu de ce dossier à la racine du dépôt GitHub Pages existant. Conserver les mêmes URL pour préserver les visites. Le GPS nécessite HTTPS et une autorisation de localisation précise.
+Sur la carte, sélectionner une borne puis Modifier la borne. Modifier son nom, son numéro, ses coordonnées ou utiliser une nouvelle mesure GPS. Vérifier la précision affichée et enregistrer. Les coordonnées initiales restent approximatives. Le plan photo historique conserve ses repères d'origine. Les 42 repères de V3 sont conservés sans validation de leur exhaustivité.
+Les corrections sont locales au navigateur. Exporter le JSON pour les sauvegarder et les importer sur un autre appareil. Exporter data.js pour publier les coordonnées dans GitHub ; incrémenter également le nom CACHE dans sw.js pour diffuser la mise à jour. Les corrections locales priment sur les données publiées. Ne pas effacer les données du site sans sauvegarde. OpenStreetMap et Leaflet nécessitent Internet ; la photo reste accessible après mise en cache. Vérifier le droit de publier la photo.
