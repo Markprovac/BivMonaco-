@@ -1,6 +1,10 @@
-# Monaco BIV
-PWA autonome, sans clé API ni serveur. Décompresser le ZIP dans la racine du dépôt GitHub. Settings > Pages > Deploy from a branch > main > / (root) > Save. Ouvrir l'adresse HTTPS affichée, autoriser le GPS, puis installer via le menu du navigateur. Sur iOS : Safari > Partager > Sur l'écran d'accueil.
+# Monaco BIV V2
+Déposer tous les fichiers à la racine du dépôt GitHub Pages (HTTPS). Remplace la V1.
 
-La photo fournie constitue le fond cartographique hors ligne. Les repères ont été retranscrits visuellement et les coordonnées estimées par transformation affine à partir de cinq points de référence (arrêts Villa Paloma, Grimaldi Forum, Sea Club; secteur du stade Louis II et parking des Pêcheurs). Sources de calibration: https://mapcarta.com/fr/N25198929 ; https://mapcarta.com/fr/N10688011475 ; https://mapcarta.com/N11451922579 ; https://www.geonames.org/search.html?q=Monaco ; https://musee.oceano.org/wp-content/uploads/sites/2/2022/01/MOM-Depliant-CE-2022-FR.pdf . Les positions ne sont pas des relevés des BIV; erreurs possibles de plusieurs dizaines à centaines de mètres. Les repères anonymes et couleurs ne sont pas interprétés. Ne pas utiliser comme inventaire officiel. Vérifier le droit de publier la photo sur un dépôt public.
-
-Les visites sont sauvegardées localement. GPS non transmis. Les liens externes OpenStreetMap nécessitent Internet. Le service worker met en cache tous les fichiers locaux après première ouverture. Pour mettre à jour le cache, modifier CACHE dans sw.js. Modifier data.js pour corriger les repères. Aucun compte nécessaire.
+- Carte réelle Leaflet 1.9.4 / OpenStreetMap (Internet nécessaire).
+- 42 repères et coordonnées approximatives repris sans modification de la V1, issus de la photo. Couleurs sans interprétation.
+- GPS direct WGS84, distances à vol d’oiseau, visites locales conservées.
+- Plan original disponible hors ligne après mise en cache initiale. Ne pas redistribuer la photo sans autorisation.
+- Aucun téléchargement massif ou stockage hors ligne des tuiles OSM. Respecter https://operations.osmfoundation.org/policies/tiles/ .
+- Si Leaflet ou les tuiles ne chargent pas, utiliser le lien vers le plan original.
+- Vérifier les coordonnées sur le terrain avant usage opérationnel.
