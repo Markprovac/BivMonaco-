@@ -1,6 +1,6 @@
 'use strict';
 const dlg=$('edit-dialog');let editingKey=null,fixAccuracy=null,fixVerified=false,requestToken=0;
-function openEditor(p){editingKey=p.key;fixAccuracy=p.accuracy??null;fixVerified=p.verified===true;$('edit-name').value=p.name;$('edit-number').value=p.number??'';$('edit-lat').value=p.lat.toFixed(7);$('edit-lon').value=p.lon.toFixed(7);$('edit-msg').textContent=fixVerified?'Position relevée sur le terrain.':'Position initiale estimée.';$('edit-gps').disabled=false;dlg.showModal();}
+function openEditor(p){if(window.pickActive)return;editingKey=p.key;fixAccuracy=p.accuracy??null;fixVerified=p.verified===true;$('edit-name').value=p.name;$('edit-number').value=p.number??'';$('edit-lat').value=p.lat.toFixed(7);$('edit-lon').value=p.lon.toFixed(7);$('edit-msg').textContent=fixVerified?'Position relevée sur le terrain.':'Position initiale estimée.';$('edit-gps').disabled=false;dlg.showModal();}
 function refreshEdits(){if(hasMap)bounds=L.latLngBounds(POINTS.map(p=>[p.lat,p.lon]));draw();renderDetail();renderList();$('edit-count').textContent=Object.keys(bivEdits).length+' borne(s) modifiée(s)';}
 function editorError(e){$('edit-msg').textContent=e.message||String(e);}
 $('edit-gps').onclick=()=>{if(!navigator.geolocation||!window.isSecureContext){editorError('GPS indisponible : utilisez HTTPS.');return;}const token=++requestToken;$('edit-gps').disabled=true;$('edit-msg').textContent='Recherche d’une position GPS fraîche…';navigator.geolocation.getCurrentPosition(p=>{if(token!==requestToken||!dlg.open)return;const c=p.coords;$('edit-lat').value=c.latitude.toFixed(7);$('edit-lon').value=c.longitude.toFixed(7);fixAccuracy=c.accuracy;fixVerified=true;$('edit-msg').textContent='GPS ± '+Math.round(c.accuracy)+' m. '+(c.accuracy>15?'Précision faible : réessayez si possible. ':'')+'Vérifiez puis enregistrez.';$('edit-gps').disabled=false;},e=>{if(token!==requestToken||!dlg.open)return;editorError('GPS : '+e.message);$('edit-gps').disabled=false;},{enableHighAccuracy:true,maximumAge:0,timeout:30000});};
@@ -13,3 +13,12 @@ $('export-edits').onclick=()=>downloadFile('monaco-biv-corrections.json',JSON.st
 $('export-data').onclick=()=>downloadFile('data.js','const POINTS = '+JSON.stringify(POINTS,null,2)+';\nconst CAL = '+JSON.stringify(CAL)+';\n','text/javascript');
 $('import-edits').onclick=()=>$('import-file').click();$('import-file').onchange=async()=>{try{const f=$('import-file').files[0];if(!f)return;const data=JSON.parse(await f.text());if(data.version!==1)throw Error('Version de sauvegarde inconnue.');const next=validEdits(data.edits);if(confirm('Fusionner les corrections ? Les bornes présentes dans le fichier remplaceront leurs corrections locales.')){saveEdits({...bivEdits,...next});refreshEdits();}}catch(e){alert('Import impossible : '+e.message);}finally{$('import-file').value='';}};
 refreshEdits();
+
+let picking=false,picked=null,pickMarker=null;
+window.pickActive=false;
+window.pickPoint=ll=>{if(!picking)return;picked=ll;if(pickMarker)pickMarker.remove();pickMarker=L.circleMarker(ll,{radius:12,color:'#1767bd',fillColor:'#ffffff',fillOpacity:0.9,weight:4,interactive:false}).addTo(map);$('pick-status').textContent=ll.lat.toFixed(7)+', '+ll.lng.toFixed(7);$('pick-confirm').disabled=false;};
+if(hasMap)map.on('click',e=>window.pickPoint(e.latlng));
+$('edit-map').disabled=!hasMap;
+$('edit-map').onclick=()=>{requestToken++;$('edit-gps').disabled=false;picking=true;window.pickActive=true;picked=null;$('pick-confirm').disabled=true;$('pick-status').textContent='';dlg.close();$('pick-panel').hidden=false;$('map').scrollIntoView({block:'center'});};
+function endPick(use){if(use&&picked){$('edit-lat').value=picked.lat.toFixed(7);$('edit-lon').value=picked.lng.toFixed(7);fixAccuracy=null;fixVerified=false;$('edit-msg').textContent='Position choisie sur la carte (non vérifiée par GPS).';}if(pickMarker)pickMarker.remove();pickMarker=null;picking=false;window.pickActive=false;$('pick-panel').hidden=true;dlg.showModal();}
+$('pick-confirm').onclick=()=>endPick(true);$('pick-cancel').onclick=()=>endPick(false);
